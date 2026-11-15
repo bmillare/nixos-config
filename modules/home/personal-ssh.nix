@@ -44,8 +44,15 @@
       ServerAliveCountMax = 3;
     };
     "dykestraw" = {
-      # Current LAN DHCP address; update if its lease changes.
-      HostName = "192.168.1.98";
+      HostName = "dykestraw.local";
+      User = "bmillare";
+      IdentityFile = "~/.ssh/id_ed25519";
+      IdentitiesOnly = true;
+      ServerAliveInterval = 60;
+      ServerAliveCountMax = 3;
+    };
+    "einstar" = {
+      HostName = "einstar.local";
       User = "bmillare";
       IdentityFile = "~/.ssh/id_ed25519";
       IdentitiesOnly = true;

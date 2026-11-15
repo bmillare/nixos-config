@@ -57,6 +57,9 @@ in
         dykestraw = {
           id = "H7DHWHZ-QXKZIUD-QPZJXUT-A7UXUEI-HJX3SHJ-NKW3ROT-IS2U2OA-IC6MSQK";
         };
+        einstar = {
+          id = "C6BZRCO-SK4ZAHC-5IYLKVE-XJJTAT4-JIXCP3S-AEY4OHA-HLXQEES-E3QX4QJ";
+        };
       };
       folders.projects = {
         id = "76zuh-norim";
@@ -65,6 +68,7 @@ in
         devices = [
           "macbook"
           "dykestraw"
+          "einstar"
         ];
         paused = false;
         # macOS and Linux have different permission conventions.

@@ -55,6 +55,29 @@
       packages.x86_64-linux.dykestraw-installer =
         self.nixosConfigurations.dykestraw-installer.config.system.build.isoImage;
 
+      nixosConfigurations.einstar = nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        specialArgs = { inherit inputs; };
+        modules = [
+          ./hosts/einstar/configuration.nix
+          home-manager.nixosModules.home-manager
+          # The Surface Go module targets Go 1 and sets older CPU/Wi-Fi tweaks.
+          nixos-hardware.nixosModules.microsoft-surface-common
+        ];
+      };
+
+      nixosConfigurations.einstar-installer = nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        specialArgs = { inherit inputs self; };
+        modules = [
+          ./hosts/einstar/installer.nix
+          nixos-hardware.nixosModules.microsoft-surface-common
+        ];
+      };
+
+      packages.x86_64-linux.einstar-installer =
+        self.nixosConfigurations.einstar-installer.config.system.build.isoImage;
+
       homeConfigurations."bmillare@blacksheep" = home-manager.lib.homeManagerConfiguration {
         pkgs = nixpkgs.legacyPackages."x86_64-linux";
 

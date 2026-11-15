@@ -1,6 +1,7 @@
-{ inputs, pkgs, ... }:
+{ config, inputs, pkgs, ... }:
 
 let
+  hostName = config.networking.hostName;
   toggleDykestrawKeyboard = pkgs.writeShellScript "dykestraw-keyboard-toggle" ''
     set -euo pipefail
 
@@ -69,7 +70,7 @@ in
   home-manager.useGlobalPkgs = true;
   home-manager.useUserPackages = true;
 
-  home-manager.users.bmillare = { config, ... }: let
+  home-manager.users.bmillare = { config, lib, ... }: let
     personalTools = import ../../packages/personal-tools {
       inherit pkgs;
       emacs = config.programs.emacs.finalPackage;
@@ -80,6 +81,13 @@ in
       ../../modules/home/personal-ssh.nix
       ../../modules/home/personal-project-sync.nix
     ];
+
+    # Syncthing restarts after the updater changes its settings. A hard
+    # dependency stops the updater during that restart and starts it again.
+    systemd.user.services.syncthing-init.Unit = {
+      Requires = lib.mkForce [ ];
+      Wants = [ "syncthing.service" ];
+    };
 
     home.packages = [ personalTools ];
 
@@ -250,6 +258,7 @@ in
           ''/-output "eDP-1" {''
           ''mode "1920x1080@120.030"''
           ''position x=1280 y=0''
+          ''    scale 2''
           ''spawn-at-startup "waybar"''
           ''Mod+D hotkey-overlay-title="Run an Application: fuzzel"''
           ''gaps 16''
@@ -264,8 +273,15 @@ in
         [
           ''options "ctrl:swapcaps"''
           ''output "eDP-1" {''
-          ''mode "2736x1824@59.959"''
+          (if hostName == "dykestraw" then
+            ''mode "2736x1824@59.959"''
+          else
+            ''// use the display's preferred mode'')
           ''// position x=1280 y=0''
+          (if hostName == "dykestraw" then
+            ''    scale 2''
+          else
+            ''    scale 1.5'')
           ''// spawn-at-startup "waybar"''
           ''Mod+Space hotkey-overlay-title="Run an Application: fuzzel"''
           ''gaps 4''
