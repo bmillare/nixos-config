@@ -6,6 +6,7 @@
 /agi/triton/flash_pooling_project
 /agi/triton/unsloth
 /ai_coding/custom_aider_branches/aider
+/ai_coding/dj_rebl
 /ai_coding/efficient_local_batching/git
 /ai_coding/git/llama.clj
 /ai_stagehand2/git/opus-recorder
@@ -23,6 +24,7 @@
 /dj.resident.workspace/dj.recorder
 /dj.resident.workspace/dj.resident
 /dj.resident.workspace/dj.web
+/fastclj
 /gpu_programming/torch_profiling/torch-profiling-tutorial
 /gridfinity/gridfinity-rebuilt-openscad
 /llama_cpp/git2/llama.cpp

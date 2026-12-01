@@ -17,6 +17,10 @@
 
   boot.initrd.luks.devices.cryptroot.device =
     "/dev/disk/by-partlabel/einstar-luks";
+  # systemd's initrd can use the LUKS2 TPM enrollment while retaining the
+  # existing passphrase as a fallback if the TPM cannot unseal the key.
+  boot.initrd.systemd.enable = true;
+  boot.initrd.luks.devices.cryptroot.crypttabExtraOpts = [ "tpm2-device=auto" ];
 
   fileSystems."/" = {
     device = "/dev/disk/by-label/einstar-root";
