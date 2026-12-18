@@ -6,6 +6,8 @@
 
     codex-cli-nix.url = "github:sadjow/codex-cli-nix";
     claude-code.url = "github:sadjow/claude-code-nix";
+    # Keep the upstream nixpkgs pin used to build and test these packages.
+    llm-agents.url = "github:numtide/llm-agents.nix";
 
     home-manager.url = "github:nix-community/home-manager/release-26.05";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
