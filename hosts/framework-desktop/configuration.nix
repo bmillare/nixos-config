@@ -88,6 +88,16 @@
   services.openssh.enable = true;
   services.fwupd.enable = true;
 
+  # Manual audit evidence: keep signatures updated and scan user files daily.
+  services.clamav = {
+    daemon.enable = true;
+    updater.enable = true;
+    scanner = {
+      enable = true;
+      scanDirectories = [ "/home/brent" "/tmp" ];
+    };
+  };
+
   # Tailscale mesh VPN. `openFirewall` opens the UDP port for direct
   # (non-relayed) connections. After the first rebuild, authenticate with
   # `sudo tailscale up`.
@@ -183,6 +193,12 @@
     python3
     alacritty
     fuzzel
+    xvfb-run
+    xterm
+    openbox
+    scrot
+    x11vnc
+    xdotool
     swaylock
     vim
     wget

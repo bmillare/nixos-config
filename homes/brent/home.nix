@@ -36,7 +36,7 @@
   home-manager.useGlobalPkgs = true;
   home-manager.useUserPackages = true;
 
-  home-manager.users.brent = {
+  home-manager.users.brent = { pkgs, ... }: {
     imports = [
       ../../modules/home/common-development.nix
       ../../modules/home/common-ssh.nix
@@ -51,6 +51,21 @@
       pkgs.docker-compose
       pkgs.llama-cpp
     ];
+
+    # Lock the local Niri session after ten minutes of inactivity.
+    services.swayidle = {
+      enable = true;
+      systemdTargets = [ "graphical-session.target" ];
+      timeouts = [
+        {
+          timeout = 600;
+          command = "${pkgs.swaylock}/bin/swaylock -f";
+        }
+      ];
+      events = {
+        before-sleep = "${pkgs.swaylock}/bin/swaylock -f";
+      };
+    };
 
   };
 }
