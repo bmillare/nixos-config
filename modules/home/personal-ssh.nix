@@ -43,6 +43,14 @@
       ServerAliveInterval = 60;
       ServerAliveCountMax = 3;
     };
+    "blacksheep_tailscale" = {
+      HostName = "blacksheep.tailb67abf.ts.net";
+      User = "bmillare";
+      IdentityFile = "~/.ssh/test_keypari1.pem";
+      IdentitiesOnly = true;
+      ServerAliveInterval = 60;
+      ServerAliveCountMax = 3;
+    };
     "dykestraw" = {
       HostName = "dykestraw.local";
       User = "bmillare";
